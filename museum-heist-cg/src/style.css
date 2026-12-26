@@ -318,3 +318,29 @@ body {
 canvas {
     display: block;
 }
+
+
+/* Security alarm overlay */
+#alarm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+}
+
+#alarm-overlay.active {
+    animation: alarmPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes alarmPulse {
+    from {
+        opacity: 0.4;
+        box-shadow: inset 0 0 60px 10px rgba(255, 0, 0, 0.4);
+    }
+
+    to {
+        opacity: 1;
+        box-shadow: inset 0 0 120px 30px rgba(255, 0, 0, 0.8);
+    }
+}
