@@ -1,4 +1,8 @@
 import * as THREE from 'three';
+import {
+    createMarbleMaterial,
+    createWallMaterial
+} from './materials.js';
 
 export function createMuseum(scene) {
     const width = 16;
@@ -12,11 +16,7 @@ export function createMuseum(scene) {
     );
 
     // Temporary floor material
-    const floorMaterial = new THREE.MeshStandardMaterial({
-        color: 0x555555,
-        roughness: 0.8,
-        metalness: 0.0
-    });
+    const floorMaterial = createMarbleMaterial(8, 11);
 
     // Create floor mesh
     const floor = new THREE.Mesh(
@@ -36,11 +36,7 @@ export function createMuseum(scene) {
     const wallThickness = 0.25;
 
     // Temporary wall material
-    const wallMaterial = new THREE.MeshStandardMaterial({
-        color: 0x55504b,
-        roughness: 0.9,
-        metalness: 0.0
-    });
+    const wallMaterial = createWallMaterial(8, 2.5);
 
     // Back wall
     const backWall = createBox(

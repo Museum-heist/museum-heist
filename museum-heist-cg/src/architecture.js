@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 import { createBox } from './museum.js';
+import {
+    createMarbleMaterial,
+    createGoldMaterial
+} from './materials.js';
 
 export function createArchitecture(scene) {
 
@@ -8,18 +12,10 @@ export function createArchitecture(scene) {
     const collidableObjects = [];
 
     // Dark architectural material
-    const darkMaterial = new THREE.MeshStandardMaterial({
-        color: 0x24211e,
-        roughness: 0.65,
-        metalness: 0.1
-    });
+    const darkMaterial = createMarbleMaterial(1, 4);
 
     // Decorative gold material
-    const goldMaterial = new THREE.MeshStandardMaterial({
-        color: 0xb58a46,
-        roughness: 0.3,
-        metalness: 0.85
-    });
+    const goldMaterial = createGoldMaterial();
 
     // Wall panel material
     const panelMaterial = new THREE.MeshStandardMaterial({

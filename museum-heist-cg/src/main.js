@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import './style.css';
 
 import { createScene } from './scene.js';
@@ -7,16 +6,25 @@ import { createMuseum } from './museum.js';
 import { createArchitecture } from './architecture.js';
 import { createPlayer } from './player.js';
 import { createCollisionSystem } from './collision.js';
+import { createEnvironment } from './environment.js';
+import { createPaintings } from './paintings.js';
+import { createSculptures } from './sculptures.js';
+import { createDiamondDisplay } from './diamond.js';
+import { createBarriers } from './barriers.js';
 
 // Initialize scene
 const { scene, camera, renderer } = createScene();
-
+createEnvironment(scene, renderer);
 
 // Build environment
 createLighting(scene);
 
 const museumColliders = createMuseum(scene);
 const architectureColliders = createArchitecture(scene);
+createPaintings(scene);
+const sculptureColliders = createSculptures(scene);
+const diamond = createDiamondDisplay(scene);
+createBarriers(scene);
 
 // Initialize collision system
 const collision = createCollisionSystem();
@@ -31,6 +39,13 @@ architectureColliders.forEach((object) => {
     collision.addCollider(object);
 });
 
+collision.addCollider(diamond.display);
+
+// Register sculpture pedestals
+sculptureColliders.forEach((object) => {
+    collision.addCollider(object);
+});
+
 // Initialize player
 const player = createPlayer(
     camera,
@@ -38,16 +53,7 @@ const player = createPlayer(
     collision
 );
 
-// Development helpers
-const gridHelper = new THREE.GridHelper(
-    22, 22, 0x888888, 0x444444
-);
 
-gridHelper.position.y = 0.01;
-scene.add(gridHelper);
-
-const axesHelper = new THREE.AxesHelper(3);
-scene.add(axesHelper);
 
 // Frame timing
 let previousTime = performance.now();
@@ -67,6 +73,7 @@ function animate() {
 
     // Update player
     player.update(deltaTime);
+    diamond.update(deltaTime);
 
     // Render scene
     renderer.render(scene, camera);

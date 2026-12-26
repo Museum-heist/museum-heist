@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+# Third-party assets pending redistribution verification
+/public/models/rope_barrier/
+/public/paintings/

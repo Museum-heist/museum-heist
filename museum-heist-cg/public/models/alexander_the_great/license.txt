@@ -1,0 +1,11 @@
+Model Information:
+* title:	Alexander the Great
+* source:	https://sketchfab.com/3d-models/alexander-the-great-1750a0cb994c4ff28f6f0a1981485dec
+* author:	MicroPasts (https://sketchfab.com/micropasts)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Alexander the Great" (https://sketchfab.com/3d-models/alexander-the-great-1750a0cb994c4ff28f6f0a1981485dec) by MicroPasts (https://sketchfab.com/micropasts) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
