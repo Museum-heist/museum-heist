@@ -126,6 +126,71 @@ export function createMuseum(scene) {
 
     scene.add(entranceLintel);
 
+    // Illuminated EXIT sign
+    const exitCanvas = document.createElement('canvas');
+    exitCanvas.width = 512;
+    exitCanvas.height = 160;
+
+    const ctx = exitCanvas.getContext('2d');
+
+    ctx.fillStyle = '#08783e';
+    ctx.fillRect(0, 0, 512, 160);
+
+    // White border
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(12, 12, 488, 136);
+
+    // EXIT text
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 100px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('EXIT', 256, 80);
+
+    const exitTexture = new THREE.CanvasTexture(exitCanvas);
+    exitTexture.colorSpace = THREE.SRGBColorSpace;
+
+    const exitMaterial = new THREE.MeshBasicMaterial({
+        map: exitTexture,
+        toneMapped: false
+    });
+
+    // Sign housing
+    const exitHousing = createBox(
+        1.5, 0.48, 0.12,
+        new THREE.MeshStandardMaterial({
+            color: 0x151515,
+            metalness: 0.5,
+            roughness: 0.4
+        }),
+        0, 3.4, 10.92
+    );
+
+    scene.add(exitHousing);
+
+    // Illuminated sign surface
+    const exitSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.4, 0.4375),
+        exitMaterial
+    );
+
+    exitSign.position.set(0, 3.4, 10.85);
+    exitSign.rotation.y = Math.PI;
+
+    scene.add(exitSign);
+
+    // Subtle green illumination
+    const exitLight = new THREE.PointLight(
+        0x22ff66,
+        1.2,
+        2.5
+    );
+
+    exitLight.position.set(0, 3.4, 10.65);
+
+    scene.add(exitLight);
+
     // Ceiling material
     const ceilingMaterial = new THREE.MeshStandardMaterial({
         color: 0x303030,

@@ -72,32 +72,10 @@
       "uri": "scene.bin"
     }
   ],
-  "extensionsRequired": [
-    "KHR_materials_pbrSpecularGlossiness"
-  ],
-  "extensionsUsed": [
-    "KHR_materials_pbrSpecularGlossiness"
-  ],
   "materials": [
     {
       "alphaMode": "BLEND",
       "doubleSided": true,
-      "extensions": {
-        "KHR_materials_pbrSpecularGlossiness": {
-          "diffuseFactor": [
-            0.13257183259987076,
-            0.13257183259987076,
-            0.13257183259987076,
-            0.24228645268252244
-          ],
-          "glossinessFactor": 0.9588570174690056,
-          "specularFactor": [
-            0.32582511289594496,
-            0.47363110940205644,
-            1.0
-          ]
-        }
-      },
       "name": "Material.001"
     }
   ],

@@ -344,3 +344,503 @@ canvas {
         box-shadow: inset 0 0 120px 30px rgba(255, 0, 0, 0.8);
     }
 }
+
+
+/* Mission failure screen */
+#failure-screen[hidden] {
+    display: none;
+}
+
+#failure-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(5px);
+    font-family: Arial, sans-serif;
+}
+
+.failure-panel {
+    width: min(440px, 90vw);
+    padding: 40px;
+    background: #151515;
+    border: 1px solid #8b2525;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(255, 0, 0, 0.15);
+}
+
+.failure-label {
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.failure-panel h1 {
+    color: #ffffff;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin: 18px 0;
+}
+
+#failure-reason {
+    color: #b5b5b5;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+#retry-button {
+    width: 100%;
+    padding: 16px;
+    background: #b91c1c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#retry-button:hover {
+    background: #dc2626;
+}
+
+
+#crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+    z-index: 100;
+}
+
+
+/* Security keypad interface */
+
+#keypad-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+#keypad-overlay[hidden] {
+    display: none;
+}
+
+.keypad-panel {
+    width: min(340px, 90vw);
+    box-sizing: border-box;
+    padding: 28px;
+    background: #111820;
+    border: 1px solid #36414d;
+    border-radius: 14px;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+}
+
+.keypad-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#keypad-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.keypad-panel h2 {
+    margin: 24px 0 8px;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.keypad-panel p {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+#keypad-display {
+    margin: 22px 0;
+    padding: 20px;
+    background: #06281b;
+    border: 1px solid #226344;
+    border-radius: 6px;
+    color: #4ade80;
+    font-family: monospace;
+    font-size: 28px;
+    text-align: center;
+    letter-spacing: 6px;
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.keypad-grid button {
+    height: 54px;
+    background: #26313d;
+    border: 1px solid #3a4654;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.keypad-grid button:hover {
+    background: #3d4d5e;
+}
+
+.keypad-grid button:active {
+    background: #52677d;
+}
+
+#keypad-status {
+    margin-top: 22px;
+    text-align: center;
+    color: #eab308;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* Mission HUD */
+
+#mission-hud {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    z-index: 90;
+    min-width: 240px;
+    padding: 18px 22px;
+    background: rgba(12, 16, 21, 0.85);
+    border-left: 3px solid #c5a66a;
+    border-radius: 4px;
+    color: white;
+    font-family: Arial, sans-serif;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+}
+
+.hud-label {
+    color: #c5a66a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+#hud-objective {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#hud-diamond {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: #94a3b8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+#hud-diamond.secured {
+    color: #4ade80;
+}
+
+/* Mission victory screen */
+
+#victory-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 9, 13, 0.92);
+    backdrop-filter: blur(12px);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+#victory-screen[hidden] {
+    display: none;
+}
+
+.victory-panel {
+    width: min(520px, 90vw);
+    padding: 48px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #111820;
+    border: 1px solid #c5a66a;
+    border-radius: 12px;
+}
+
+.victory-icon {
+    color: #c5a66a;
+    font-size: 64px;
+    margin-bottom: 24px;
+}
+
+.victory-label {
+    color: #c5a66a;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.victory-panel h1 {
+    font-size: 32px;
+    margin: 18px 0;
+    letter-spacing: 2px;
+}
+
+.victory-panel p {
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.victory-status {
+    color: #4ade80;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 28px 0;
+}
+
+#play-again-button {
+    width: 100%;
+    padding: 16px;
+    background: #c5a66a;
+    color: #111820;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#play-again-button:hover {
+    background: #dfc58e;
+}
+
+/* Contextual interaction prompt */
+
+#interaction-prompt {
+    position: fixed;
+    top: calc(50% + 35px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 16px;
+    background: rgba(12, 16, 21, 0.9);
+    border: 1px solid rgba(197, 166, 106, 0.4);
+    border-radius: 6px;
+
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+}
+
+#interaction-prompt[hidden] {
+    display: none;
+}
+
+.interaction-key {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+
+    border: 1px solid #c5a66a;
+    border-radius: 4px;
+    color: #c5a66a;
+    font-weight: bold;
+}
+
+
+/* Mission briefing screen */
+
+#start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(5, 9, 13, 0.88);
+    backdrop-filter: blur(12px);
+
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-y: auto;
+}
+
+#start-screen[hidden] {
+    display: none;
+}
+
+.start-panel {
+    width: min(520px, 92vw);
+    max-height: 94vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    padding: 32px 40px;
+    background: #111820;
+    border: 1px solid #c5a66a;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.start-icon {
+    color: #c5a66a;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.start-label {
+    color: #c5a66a;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.start-panel h1 {
+    font-size: 36px;
+    letter-spacing: 4px;
+    margin: 12px 0 4px;
+}
+
+.start-panel h2 {
+    color: #94a3b8;
+    font-size: 12px;
+    letter-spacing: 6px;
+    font-weight: normal;
+    margin: 0 0 28px;
+}
+
+.briefing-section {
+    text-align: left;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 16px;
+    margin-bottom: 20px;
+}
+
+.start-panel h3 {
+    color: #c5a66a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.briefing-section p {
+    color: #aeb8c5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.control-row kbd {
+    display: inline-block;
+    min-width: 90px;
+    padding: 7px;
+    background: #222b35;
+    border: 1px solid #39434e;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 11px;
+    color: white;
+}
+
+.mission-intelligence {
+    text-align: left;
+    background: rgba(197, 166, 106, 0.06);
+    border: 1px solid rgba(197, 166, 106, 0.3);
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.mission-intelligence p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.mission-intelligence strong {
+    color: #c5a66a;
+    letter-spacing: 3px;
+}
+
+#start-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 4px;
+    background: #c5a66a;
+    color: #111820;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#start-button:hover {
+    background: #dfc58e;
+}
+
+.start-footer {
+    margin-top: 18px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #64748b;
+}

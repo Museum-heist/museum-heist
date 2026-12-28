@@ -119,8 +119,51 @@ export function createDiamondDisplay(scene) {
 
     display.add(glassCase);
 
+    let caseOpen = false;
+    let openingProgress = 0;
+
+    const CASE_OPEN_HEIGHT = 1.5;
+    const CASE_OPEN_DURATION = 1.8;
+
+    function openCase() {
+        caseOpen = true;
+    }
+
+    function isCaseOpen() {
+        return openingProgress >= 1;
+    }
+
     const jewel = new THREE.Group();
     display.add(jewel);
+
+    const diamondHitbox = new THREE.Mesh(
+        new THREE.BoxGeometry(1.3, 0.9, 1.3),
+        new THREE.MeshBasicMaterial({
+            visible: false,
+            side: THREE.DoubleSide
+        })
+    );
+
+    diamondHitbox.name = 'Diamond Interaction Hitbox';
+
+    jewel.add(diamondHitbox);
+
+    let collected = false;
+
+    function collect() {
+        if (!isCaseOpen() || collected || !material) {
+            return false;
+        }
+
+        collected = true;
+        jewel.visible = false;
+
+        return true;
+    }
+
+    function isCollected() {
+        return collected;
+    }
     scene.add(display);
 
     let material;
@@ -146,14 +189,42 @@ export function createDiamondDisplay(scene) {
     });
 
     function update(deltaTime) {
+        // Animate the security glass case
+        if (caseOpen && openingProgress < 1) {
+            openingProgress = Math.min(
+                openingProgress + deltaTime / CASE_OPEN_DURATION,
+                1
+            );
+
+            // Smooth ease-in-out animation
+            const eased =
+                openingProgress *
+                openingProgress *
+                (3 - 2 * openingProgress);
+
+            glassCase.position.y = eased * CASE_OPEN_HEIGHT;
+        }
+
+        // Animate the diamond
         if (!material) return;
-        // The HDR cube can finish loading after the GLTF.
+
         material.uniforms.studio.value = scene.environment;
+
         jewel.rotation.y += deltaTime * 0.24;
+
         sparkles.material.uniforms.time.value += deltaTime;
     }
 
-    return { display, update };
+    return {
+        display,
+        jewel,
+        diamondHitbox,
+        update,
+        openCase,
+        isCaseOpen,
+        collect,
+        isCollected
+    };
 }
 
 // One additive draw for staggered glints around the girdle and crown.

@@ -13,7 +13,7 @@ export function createScene() {
         100
     );
     camera.position.set(0, 1.7, 9);
-    
+
     // Renderer
     const renderer = new THREE.WebGLRenderer({
         antialias: true
@@ -29,7 +29,7 @@ export function createScene() {
 
     // Shadows
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     document.getElementById('app').appendChild(renderer.domElement);
 

@@ -20,9 +20,26 @@ export function createPlayer(camera, renderer, collision) {
         right: false
     };
 
-    // Lock mouse when clicking the canvas
-    renderer.domElement.addEventListener('click', () => {
-        controls.lock();
+   // Pointer lock recovery
+    let lastUnlockTime = -Infinity;
+
+    controls.addEventListener('unlock', () => {
+        lastUnlockTime = performance.now();
+    });
+
+    renderer.domElement.addEventListener('click', async () => {
+        if (controls.isLocked) return;
+
+        // Prevent immediate pointer lock reacquisition
+        if (performance.now() - lastUnlockTime < 1500) {
+            return;
+        }
+
+        try {
+            await renderer.domElement.requestPointerLock();
+        } catch (error) {
+            console.warn('Pointer lock unavailable:', error.message);
+        }
     });
 
     function handleKey(event, pressed) {
